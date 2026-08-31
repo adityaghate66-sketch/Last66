@@ -18,8 +18,8 @@ export default function AdminPage() {
   const fetchData = async () => {
     try {
       const [analyticsRes, leaderboardRes] = await Promise.all([
-        fetch('/api/admin/analytics').catch(() => null),
-        fetch('/api/leaderboard/top').catch(() => null),
+        fetch(`${import.meta.env.VITE_API_URL || 'https://last66.onrender.com/api'}/admin/stats`).catch(() => null),
+        fetch(`${import.meta.env.VITE_API_URL || 'https://last66.onrender.com/api'}/leaderboard`).catch(() => null),
       ]);
 
       if (analyticsRes?.ok) {
